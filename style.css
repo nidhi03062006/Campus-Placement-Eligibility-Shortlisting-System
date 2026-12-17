@@ -1,16 +1,51 @@
-body { background: #f3f5f8; color: #1d2433; }
-.app-head { background: #14213d; color: #fff; }
-.app-head small { color: #aab4cc; }
-.panel { background: #fff; border: 1px solid #dde2ec; border-radius: 8px; padding: 16px; }
-.panel h2 { font-weight: 600; margin-bottom: 12px; }
-.form-label { font-size: .8rem; margin-bottom: 2px; color: #4a5470; }
-.stat { background: #fff; border: 1px solid #dde2ec; border-left: 5px solid #14213d; border-radius: 8px; padding: 12px 16px; }
-.stat span { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; }
-.stat small { color: #5b6580; }
-.stat.ok { border-left-color: #1f9d55; }
-.stat.bad { border-left-color: #d64545; }
-.stat.sel { border-left-color: #e0a100; }
-tr.is-short td { background: #fff7dc; }
-.badge-short { background: #e0a100; color: #fff; }
-.rank { font-weight: 700; color: #14213d; }
-@media (max-width: 575px) { .stat span { font-size: 1.6rem; } }
+/* Fixed light theme (works with Bootstrap 5.3) */
+:root{
+  color-scheme:light;
+  --bg:#f3f5f9;--card:#ffffff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;
+  --ok:#198754;--bad:#dc3545;--sel:#0d6efd;--brand:#1e293b;
+}
+html,body{background:var(--bg)!important;color:var(--text)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:.95rem}
+
+/* Header */
+.app-head{background:linear-gradient(90deg,#1e293b,#334155);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.app-head h1{color:#fff;font-weight:700}
+.app-head small{color:#cbd5e1}
+
+/* Cards / panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.panel .h6{font-weight:700;color:var(--brand);margin-bottom:12px}
+
+/* Stat cards */
+.stat{background:var(--card);border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:12px;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.stat span{display:block;font-size:2rem;font-weight:700;line-height:1.1;color:var(--brand)}
+.stat small{color:var(--muted);font-size:.8rem}
+.stat.ok{border-left-color:var(--ok)}.stat.ok span{color:var(--ok)}
+.stat.bad{border-left-color:var(--bad)}.stat.bad span{color:var(--bad)}
+.stat.sel{border-left-color:var(--sel)}.stat.sel span{color:var(--sel)}
+
+/* Forms */
+.form-label{font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
+.form-control,.form-select{background-color:#fff;color:var(--text);border:1px solid #d1d5db;border-radius:8px}
+.form-control:focus,.form-select:focus{border-color:var(--sel);box-shadow:0 0 0 .2rem rgba(13,110,253,.15)}
+.input-group>.form-control,.input-group>.form-select{border-radius:8px 0 0 8px}
+.input-group>.btn{border-radius:0 8px 8px 0}
+
+/* Buttons */
+.btn{border-radius:8px;font-weight:500}
+.btn-dark{background:var(--brand);border-color:var(--brand)}
+.btn-dark:hover{background:#0f172a;border-color:#0f172a}
+
+/* Tables */
+.table{--bs-table-bg:transparent;--bs-table-color:var(--text);--bs-table-border-color:var(--line);--bs-table-striped-bg:#f8fafc;--bs-table-hover-bg:#f1f5f9}
+.table thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid var(--line);white-space:nowrap}
+.table tbody tr:hover{background:#f8fafc}
+.table td,.table th{padding:.55rem .5rem}
+.text-muted{color:var(--muted)!important}
+
+/* Alerts (toast-like) */
+#msg{position:sticky;top:10px;z-index:30}
+#msg .alert{box-shadow:0 4px 12px rgba(0,0,0,.12);border-radius:10px}
+
+/* Mobile */
+@media (max-width:576px){.stat span{font-size:1.6rem}.panel{padding:14px}}
